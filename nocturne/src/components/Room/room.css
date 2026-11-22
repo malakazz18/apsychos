@@ -1,0 +1,93 @@
+.app:has(.attic) { max-width: 76rem; padding: clamp(.75rem, 3vw, 2.5rem); }
+.attic-heading { text-align: center; border: 0; padding: 1rem; }
+.attic-heading h1 { font-weight: 400; letter-spacing: .22em; }
+.attic-heading p { margin: .25rem 0 1rem; color: #cebcab; font-style: italic; }
+
+.attic-wall {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(24rem, 54vw, 38rem);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  background:
+    linear-gradient(145deg, #261e20 0 8%, #655044 8.2%, #362b29 9.5%, transparent 10%),
+    linear-gradient(32deg, transparent 92%, #302726 92.4%, #5c4942 94%, #241f22 94.4%),
+    radial-gradient(ellipse at 18% 36%, #c0ad7e55, transparent 48%),
+    repeating-linear-gradient(92deg, transparent 0 23px, #271d2319 24px 26px),
+    linear-gradient(115deg, #494440, #403837 55%, #201e24);
+  box-shadow: inset 0 0 5rem #221b2477;
+}
+.attic-wall::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 5rem; z-index: -1;
+  border-top: .5rem ridge #57473d;
+  background: repeating-linear-gradient(112deg, transparent 0 5rem, #302726 5.1rem 5.2rem),
+    linear-gradient(#493b36, #695247);
+}
+.window {
+  position: absolute; left: 5%; top: 1.6rem; width: clamp(3rem, 8%, 6rem); height: 5rem;
+  border: .55rem ridge #786351; border-radius: 50% 50% 2px 2px / 27% 27% 2px 2px;
+  background:
+    linear-gradient(90deg, transparent 47%, #56493d 48% 52%, transparent 53%),
+    linear-gradient(transparent 53%, #594b3e 54% 57%, transparent 58%),
+    linear-gradient(rgb(255 204 128 / var(--sun)), transparent),
+    linear-gradient(155deg, #8d9a9a, #e5d8af);
+  box-shadow: 0 .3rem .7rem #30272a66, 0 0 3rem rgb(255 215 140 / calc(.12 + var(--sun) * .43));
+}
+.sunbeam {
+  position: absolute; inset: 4rem 32% 0 5%; pointer-events: none;
+  clip-path: polygon(0 12%, 20% 0, 100% 96%, 47% 100%);
+  background: linear-gradient(125deg, #ffe7a8, transparent 85%);
+  opacity: calc(.12 + var(--sun) * .42);
+}
+.memory-wall {
+  position: relative; display: grid; align-items: start; align-self: start;
+  margin: 9rem 6% 8rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(8rem, 100%), 1fr));
+  gap: 2rem 1rem; min-height: 9rem; padding: 0 .6rem .65rem;
+  border-bottom: .65rem ridge #786150;
+  box-shadow: 0 .65rem .5rem -.4rem #292129aa;
+}
+.memory-wall::after {
+  content: ""; position: absolute; bottom: -2.3rem; right: 4%;
+  width: 47%; height: .45rem; background: #655044; box-shadow: 0 .35rem .35rem #322929;
+}
+.memory {
+  width: 100%; min-width: 0; margin: 0; padding: .45rem; transform: rotate(-2deg);
+  border: .45rem ridge #957954; border-radius: 1px; background: #d7c7ac; color: #302821;
+  font-style: italic; box-shadow: .2rem .4rem .45rem #29202588;
+}
+.memory-group:nth-child(3n + 2) .memory { transform: rotate(2deg) translateY(-.45rem); }
+.memory-notes { color: #efe3ce; font-size: .9rem; margin: .75rem .2rem 0; }
+.memory-notes li { margin: 0; padding: .35rem 0; background: transparent; border: 0; border-bottom: 1px solid #aa968450; }
+.miniature {
+  display: block; height: 4rem; margin-bottom: .3rem;
+  background: radial-gradient(circle at 67% 24%, #eed9ae 0 7%, transparent 8%),
+    radial-gradient(ellipse at 8% 117%, #536361 0 40%, transparent 41%),
+    radial-gradient(ellipse at 95% 120%, #81756c 0 53%, transparent 54%),
+    linear-gradient(#929094, #d8c3a9);
+}
+.memory-group:nth-child(even) .miniature { filter: sepia(.5); transform: scaleX(-1); }
+.character-corner {
+  position: relative;
+  background: radial-gradient(ellipse 65% 16rem at 50% 7rem, #d6a76c36, transparent),
+    linear-gradient(90deg, transparent, #18151d70);
+}
+.hanging-lamp {
+  position: absolute; top: 0; left: 50%; width: 2px; height: 5rem; background: #191619;
+}
+.hanging-lamp::after {
+  content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  width: clamp(2.4rem, 6vw, 5rem); height: 1.5rem; border-radius: 70% 70% 12% 12%;
+  background: linear-gradient(105deg, #312f30, #686059, #29272a);
+  border-bottom: 3px solid #dec19a; box-shadow: 0 .65rem 1.5rem #dbac6644;
+}
+.character-stage {
+  position: absolute; inset: 7rem 0 1rem;
+}
+.attic-actions { align-items: center; justify-content: space-between; margin-top: 1rem; }
+.attic-actions button:last-child { background: transparent; color: #d7c6b7; text-decoration: underline; }
+.attic .panel { max-width: 40rem; margin-inline: auto; }
+@media (max-width: 36rem) {
+  .memory-wall { margin-inline: 5%; gap: 1.4rem .65rem; }
+}
