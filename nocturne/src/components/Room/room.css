@@ -113,18 +113,25 @@
 .stage-content h1 { font-size:clamp(2rem,6.4vw,7rem); font-weight:400; letter-spacing:.09em; margin:1rem 0; color:#d9d2c5; }
 .theatre[data-page="home"] h1 { line-height:1.03; margin-bottom:clamp(1.6rem,5vh,4rem); text-shadow:1px 2px #715e51,-2px 0 #322228; }
 .title-menu { display:grid; gap:.75rem; width:min(100%,22rem); padding:.3rem; }
-.title-menu button {
-  position:relative; margin:0; min-height:3.25rem; width:100%; padding:.6rem 1rem;
-  background:linear-gradient(105deg,#352a2988,#171518); color:#e2d8c6;
-  border:1px solid #928070; border-radius:2% 1% 3% 1% / 9% 4% 7% 5%;
-  font:italic 1.12rem/1.25 "Segoe Print","Bradley Hand",Georgia,serif; letter-spacing:.025em;
-  box-shadow:2px 3px 0 #2e2227;
+/* The same inked frame appears on every action, at the size its layout needs. */
+.theatre :is(button, summary), .theatre input::file-selector-button {
+  position:relative; cursor:pointer; margin:.15rem; padding:.55rem .85rem;
+  background:linear-gradient(99deg,#342b2977,#201b1d66); color:#e2d8c6;
+  border:1px solid #928070; border-radius:3% 2% 4% 2% / 35% 17% 30% 16%;
+  box-shadow:2px 3px 0 #2e2227; font:inherit; letter-spacing:.025em;
 }
-.title-menu button::before { content:""; position:absolute; pointer-events:none; inset:2px -2px -2px 2px; border:1px solid #85736788; transform:skewX(-1.8deg) rotate(-.35deg); }
-.title-menu button:nth-child(even)::before { transform:skewX(1.2deg) rotate(.32deg); }
-.title-menu button:is(:hover,:focus-visible):enabled { color:#fff1d8; border-color:#ddc9ac; background:#413331; }
-.title-menu button:focus-visible { outline:2px solid #f4dfb3; outline-offset:5px; }
-.title-menu button:disabled { color:#b4a99a; background:#211e20; border-color:#62584f; cursor:default; }
+.theatre :is(button, summary)::before {
+  content:""; position:absolute; pointer-events:none; inset:2px -2px -2px 2px;
+  border:1px solid #85736788; border-radius:inherit; transform:skewX(-1.8deg) rotate(-.35deg);
+}
+.theatre :is(button, summary):nth-child(even)::before { transform:skewX(1.2deg) rotate(.32deg); }
+.theatre button:is(:hover,:focus-visible):enabled, .theatre summary:is(:hover,:focus-visible),
+.theatre button[aria-pressed="true"], .theatre input::file-selector-button:hover {
+  color:#fff1d8; border-color:#ddc9ac; background:#413331;
+}
+.theatre :is(button, summary):focus-visible { outline:2px solid #f4dfb3; outline-offset:4px; }
+.theatre button:disabled { color:#b4a99a; background:#211e20; border-color:#62584f; cursor:default; }
+.title-menu button { margin:0; min-height:3.25rem; width:100%; font-size:1.42rem; line-height:1.25; }
 @media (prefers-reduced-motion:no-preference) {
   .theatre[data-page="home"] .hanging-lamp::after { animation:wick 5.7s linear infinite; }
 }
@@ -137,17 +144,13 @@
 @media(max-width:600px){.theatre{grid-template-columns:minmax(0,68fr) minmax(0,32fr)}.stage-content{padding:.8rem}.watcher{height:65svh;top:12svh}.stage-content h1{font-size:clamp(1.6rem,7vw,2.7rem)}}
 
 
-.stage-content h1 { width:fit-content; }
+.stage-content h1 { width:fit-content; font-size:2rem; }
 .stage-content h1:focus { outline:none; }
-.theatre[data-page="home"] h1 { width:100%; font-size:clamp(3rem,8vw,8rem); }
+.theatre[data-page="home"] h1 { width:100%; font-size:clamp(2.3rem,8vw,8rem); letter-spacing:.045em; }
 .title-menu { width:min(100%,27rem); gap:1rem; }
-.title-menu button { border-radius:3% 2% 4% 2% / 35% 17% 30% 16%; background:linear-gradient(99deg,#342b2977,#201b1d66); }
-.title-menu button::before { border-radius:inherit; }
 .title-menu button:is(:hover,:focus-visible)::after { content:""; position:absolute; left:.4rem; top:42%; border:5px solid transparent; border-left-color:currentColor; }
 .watcher .hanging-lamp { position:absolute; top:0; left:50%; z-index:1; pointer-events:none; }
 .theatre:not([data-page="home"]) .stage-content { align-self:start; }
-.theatre:not([data-page="home"]) button { background:#2c2626; color:#ded4c4; border:1px solid #675850; }
-.theatre:not([data-page="home"]) button:is(:hover,:focus-visible,:active), .folio-nav button[aria-pressed="true"] { background:#453733; border-color:#bda78f; }
 .theatre button:disabled { opacity:.55; cursor:default; }
 .collection, .folio-sheet, .ledger { border-top:1px solid #827061; padding-block:1rem; }
 .theatre[data-page="hobby"] { grid-template-columns:minmax(0,3.4fr) minmax(0,1fr); }
@@ -181,7 +184,3 @@
   .title-menu { padding:0; }
   .title-menu button { padding-inline:.55rem; }
 }
-.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.lettering { display:block; height:1.45rem; max-width:100%; width:auto; margin:auto; }
-.stage-content h1 .lettering { width:8rem; height:auto; margin:0; }
-.theatre[data-page="home"] h1 .lettering { width:min(37rem,100%); }

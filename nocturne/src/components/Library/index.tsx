@@ -3,7 +3,6 @@ import type { HobbyFolder, Reaction } from "../../data/types";
 import { progress, readArchive, storageKey } from "../../data/archive";
 import FolderDetails from "../FolderDetails";
 import { eraseJournal } from "../../data/journal";
-import Lettering from "./Lettering";
 import FolderList from "./FolderList";
 import CreateFolder from "./CreateFolder";
 import "../Room/room.css";
@@ -57,10 +56,10 @@ export default function Library() {
   const listed = folders.filter(f => f.retired === (page === "retired"));
   return <section className="theatre" data-page={page} style={{ "--day": light * .43, "--fill": light } as CSSProperties}>
     <div className="stage-content">
-      <h1 ref={heading} tabIndex={-1}><Lettering text="APSYCHOS" /></h1>
+      <h1 ref={heading} tabIndex={-1}>APSYCHOS</h1>
       {error && <p role="alert">{error}</p>}
       {page === "home" && <nav className="title-menu" aria-label="Main menu">{menu.map(m =>
-        <button key={m.label} onClick={m.action}><Lettering text={m.label} /></button>)}</nav>}
+        <button key={m.label} onClick={m.action}>{m.label}</button>)}</nav>}
       {page !== "home" && <button className="back-menu" onClick={() => go("home")}>← Main menu</button>}
       {page === "create" && <CreateFolder onCreate={folder => { save([...folders, folder]); open(folder); }} />}
       {(page === "museum" || page === "retired") && <section className="collection"><h2>{page === "retired" ? "Retired hobbies" : "Hobby library"}</h2>

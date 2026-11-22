@@ -1,0 +1,22 @@
+﻿RM-START
+rm 'nocturne/lint-exit.txt'
+rm 'nocturne/lint-out.txt'
+AMEND-START
+[main 3157f4a] Merge branch 'main' of https://github.com/malakazz18/apsychos
+ Date: Sun Nov 22 21:59:00 2026 +0100
+=== LOG ===
+*   3157f4a Merge branch 'main' of https://github.com/malakazz18/apsychos
+|\  
+| * a8a7fd2 Add MIT License
+* | 428a2e2 upgrading ui missing caracter
+|/  
+* 49f6c60 feat: implement hobby comeback system and interactive attic
+* a887643 Add project folders and initial files
+=== STATUS ===
+?? .painted-a.py
+?? Character-A.blend
+?? Character-A.blend1
+?? atelier/
+?? nocturne/final.txt
+?? nocturne/src/assets/fonts/
+=== LINTFILES ===

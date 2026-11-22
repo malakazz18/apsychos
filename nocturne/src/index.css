@@ -1,18 +1,20 @@
+@font-face {
+  font-family: "Apsychos Pencil";
+  src: url("./assets/fonts/apsychos-pencil.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: #17151b; color: #eee6dc; font: 1rem/1.55 Georgia, serif; }
+body { margin: 0; background: #17151b; color: #eee6dc; font: 1.12rem/1.55 "Apsychos Pencil", system-ui, sans-serif; }
 .app { max-width: 48rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); overflow-wrap: anywhere; }
 header { border-bottom: 1px solid #685a65; }
 h1 { letter-spacing: .12em; margin-bottom: 0; }
 h2, h3 { line-height: 1.2; }
 nav, .folder { display: flex; flex-wrap: wrap; gap: .5rem; }
 button, input, select, textarea { font: inherit; border-radius: .25rem; padding: .55rem .8rem; }
-button { cursor: pointer; background: #d6c2ac; border: 1px solid transparent; color: #211a20; margin: .15rem; }
-button:hover { background: #e9d9c8; }
-nav button[aria-pressed="false"], .secondary { background: transparent; color: #eee6dc; border-color: #877480; }
 :focus-visible { outline: 3px solid #ffdb91; outline-offset: 3px; }
 .panel, .tonight, li, .folder { background: #27232b; border: 1px solid #655760; padding: 1rem; margin-block: .8rem; }
 .folder { color: #eee6dc; width: 100%; justify-content: space-between; text-align: left; }
-.folder:hover { background: #39303b; }
 .tonight { border-left: .3rem solid #dcbe85; }
 label, input, select { display: block; }
 label { margin-block: .7rem; }
