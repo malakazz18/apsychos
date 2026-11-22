@@ -11,10 +11,14 @@ export default function CreateFolder({ onCreate }: { onCreate: (folder: HobbyFol
     const reason = reasons.find(value => value === field("reason"));
     const description = field("activity");
     if (!name || !stopped || !reason) return;
+    const goalId = crypto.randomUUID();
+    const suggestion = firstTask(reason, name, description);
     onCreate({
       id: crypto.randomUUID(), name, stopped, reason, description,
       createdAt: new Date().toISOString(), retired: false,
-      tasks: [{ id: crypto.randomUUID(), title: firstTask(reason, name, description), completed: false }],
+      goals: [{ id: goalId, name: "First steps", description: "" }],
+      notes: "", memory: "", suggestion, sessions: [], timer: { elapsed: 0, startedAt: null },
+      tasks: [{ id: crypto.randomUUID(), goalId, title: suggestion, completed: false }],
     });
   }
   return <form className="panel" onSubmit={submit}>

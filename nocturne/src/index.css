@@ -5,7 +5,7 @@ header { border-bottom: 1px solid #685a65; }
 h1 { letter-spacing: .12em; margin-bottom: 0; }
 h2, h3 { line-height: 1.2; }
 nav, .folder { display: flex; flex-wrap: wrap; gap: .5rem; }
-button, input, select { font: inherit; border-radius: .25rem; padding: .55rem .8rem; }
+button, input, select, textarea { font: inherit; border-radius: .25rem; padding: .55rem .8rem; }
 button { cursor: pointer; background: #d6c2ac; border: 1px solid transparent; color: #211a20; margin: .15rem; }
 button:hover { background: #e9d9c8; }
 nav button[aria-pressed="false"], .secondary { background: transparent; color: #eee6dc; border-color: #877480; }
@@ -25,3 +25,4 @@ dt { color: #c7afa4; }
 dd { margin: 0 0 .6rem; }
 .secondary { margin-top: 2rem; }
 progress { accent-color: #d4ba87; }
+input::file-selector-button { font: inherit; }

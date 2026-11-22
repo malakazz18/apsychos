@@ -2,11 +2,12 @@ import { useState } from "react";
 import type { HobbyTask } from "../../../data/types";
 
 interface Props {
+  goalId: string;
   tasks: HobbyTask[];
   onChange: (tasks: HobbyTask[]) => void;
 }
 
-export default function TaskList({ tasks, onChange }: Props) {
+export default function TaskList({ tasks, goalId, onChange }: Props) {
   const [editing, setEditing] = useState<string | null>(null);
   function submit(event: React.SubmitEvent<HTMLFormElement>, id?: string) {
     event.preventDefault();
@@ -17,7 +18,7 @@ export default function TaskList({ tasks, onChange }: Props) {
       onChange(tasks.map(task => task.id === id ? { ...task, title } : task));
       setEditing(null);
     } else {
-      onChange([...tasks, { id: crypto.randomUUID(), title, completed: false }]);
+      onChange([...tasks, { id: crypto.randomUUID(), goalId, title, completed: false }]);
       form.reset();
     }
   }

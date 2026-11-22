@@ -38,6 +38,10 @@ function unique<T extends { id: string }>(items: T[]) {
   return items.filter(item => !seen.has(item.id) && seen.add(item.id));
 }
 
+function duration(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : 0;
+}
+
 export function readArchive(): HobbyFolder[] {
   try {
     const data: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
@@ -45,14 +49,31 @@ export function readArchive(): HobbyFolder[] {
     const folders: HobbyFolder[] = [];
     for (const item of data as unknown[]) {
       if (!record(item) || !nonblank(item.id) || !nonblank(item.name)) continue;
+      const tasks = Array.isArray(item.tasks) ? unique(item.tasks.filter(validTask)) : [];
+      const goals = unique((Array.isArray(item.goals) ? item.goals : []).filter(record)
+        .filter(g => nonblank(g.id) && nonblank(g.name))
+        .map(g => ({ id: String(g.id), name: String(g.name), description: String(g.description ?? "") })));
+      const unassigned = tasks.filter(t => !goals.some(g => g.id === t.goalId));
+      if (unassigned.length) {
+        const id = crypto.randomUUID();
+        goals.push({ id, name: "First steps", description: "" });
+        unassigned.forEach(t => { t.goalId = id; });
+      }
+      const reason = reasons.find(reason => reason === item.reason) ?? "Other";
+      const timer = record(item.timer) ? item.timer : {};
       folders.push({
         id: item.id, name: item.name,
         stopped: nonblank(item.stopped) ? item.stopped : "",
-        reason: reasons.find(reason => reason === item.reason) ?? "Other",
+        reason,
         description: nonblank(item.description) ? item.description : "",
         createdAt: nonblank(item.createdAt) ? item.createdAt : "",
         retired: item.retired === true,
-        tasks: Array.isArray(item.tasks) ? unique(item.tasks.filter(validTask)) : [],
+        tasks, goals, notes: String(item.notes ?? ""), memory: String(item.memory ?? ""),
+        suggestion: String(item.suggestion ?? firstTask(reason, item.name, String(item.description ?? ""))),
+        sessions: (Array.isArray(item.sessions) ? item.sessions : []).filter(record)
+          .filter(s => nonblank(s.endedAt) && duration(s.duration) > 0)
+          .map(s => ({ endedAt: String(s.endedAt), duration: duration(s.duration) })),
+        timer: { elapsed: duration(timer.elapsed), startedAt: duration(timer.startedAt) || null },
       });
     }
     return unique(folders);
