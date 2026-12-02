@@ -1,0 +1,7 @@
+﻿FORMAT: WebM (Matroska EBML)
+HAS_VP9:true
+HAS_VP8:false
+SIZE_MB:1.52
+CODEC_MATCH:V_VP9
+DURATION_FIELD_SEARCH:
+Duration marker search done

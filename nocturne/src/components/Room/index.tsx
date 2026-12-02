@@ -29,10 +29,8 @@ export default function Room({ folders, sunlight, creating, onSelect, onRetired,
           </ul>}
         </div>)}
       </section>
-      <div className="character-corner">
+      <div className="lamp-corner">
         <div className="hanging-lamp" aria-hidden="true" />
-        {/* Mount the R3F Canvas for the seated character and chair here. */}
-        <div className="character-stage" />
       </div>
     </div>
     <nav className="attic-actions" aria-label="Attic actions">

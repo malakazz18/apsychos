@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { dialogue } from "../../../data/room";
 import { progress } from "../../../data/archive";
 import type { HobbyFolder, Timer } from "../../../data/types";
 
@@ -12,6 +13,7 @@ function clock(ms: number) {
 }
 
 export default function Progress({ folder, onChange }: {folder: HobbyFolder; onChange: (folder: HobbyFolder) => void}) {
+  const [line, speak] = useState("");
   const [now, tick] = useState(Date.now);
   const { timer, sessions } = folder;
   useEffect(() => {
@@ -26,6 +28,7 @@ export default function Progress({ folder, onChange }: {folder: HobbyFolder; onC
   }).length;
   const current = elapsed(timer, now);
   function action(kind: "start" | "pause" | "finish") {
+    if (kind !== "pause") speak(dialogue[kind]);
     const time = Date.now();
     tick(time);
     const duration = elapsed(timer, time);
@@ -38,11 +41,11 @@ export default function Progress({ folder, onChange }: {folder: HobbyFolder; onC
   }
   return <aside className="ledger"><h3>Session ledger</h3>
     <strong className="percent">{Math.round(normalized * 100)}%</strong><progress aria-label="Hobby progress" max={1} value={normalized} />
-    <dl><dt>Steps complete</dt><dd>{completed} / {total}</dd><dt>Goals complete</dt><dd>{doneGoals} / {folder.goals.length}</dd>
+    <dl><dt>Steps complete</dt><dd>{total ? `${completed} / ${total}` : "Choose a first step"}</dd><dt>Goals complete</dt><dd>{folder.goals.length ? `${doneGoals} / ${folder.goals.length}` : "Room for a first goal"}</dd>
     <dt>Tracked time</dt><dd>{clock(sessions.reduce((sum,s) => sum + s.duration, 0) + current)}</dd>
     <dt>Finished sessions</dt><dd>{sessions.length}</dd></dl>
     {!folder.retired && <><h4>Session timer</h4><output aria-live="off">{clock(current)}</output>
     <div><button onClick={() => action(timer.startedAt === null ? "start" : "pause")}>{timer.startedAt !== null ? "Pause" : timer.elapsed ? "Resume" : "Start"}</button>
-    <button disabled={!timer.elapsed && timer.startedAt === null} onClick={() => action("finish")}>Finish session</button></div></>}
-  </aside>;
+    <button data-sound="confirm" disabled={!timer.elapsed && timer.startedAt === null} onClick={() => action("finish")}>Finish session</button></div></>}
+  <p role="status">{line}</p></aside>;
 }

@@ -16,9 +16,10 @@ button, input, select, textarea { font: inherit; border-radius: .25rem; padding:
 .panel, .tonight, li, .folder { background: #27232b; border: 1px solid #655760; padding: 1rem; margin-block: .8rem; }
 .folder { color: #eee6dc; width: 100%; justify-content: space-between; text-align: left; }
 .tonight { border-left: .3rem solid #dcbe85; }
-label, input, select { display: block; }
+label, input, select, textarea { display: block; }
 label { margin-block: .7rem; }
-input, select { width: 100%; background: #201d23; color: #eee6dc; border: 1px solid #8e808b; }
+input, select, textarea { width: 100%; background: #201d23; color: #eee6dc; border: 1px solid #8e808b; }
+textarea { resize: vertical; }
 .check { display: flex; align-items: baseline; gap: .6rem; }
 .check input { width: auto; }
 .check:has(:checked) { text-decoration: line-through; }

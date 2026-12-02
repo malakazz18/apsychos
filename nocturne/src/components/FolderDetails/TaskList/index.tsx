@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { HobbyTask } from "../../../data/types";
+import { appendStep } from "../../../data/folderEntries";
 
 interface Props {
   goalId: string;
@@ -18,7 +19,7 @@ export default function TaskList({ tasks, goalId, onChange }: Props) {
       onChange(tasks.map(task => task.id === id ? { ...task, title } : task));
       setEditing(null);
     } else {
-      onChange([...tasks, { id: crypto.randomUUID(), goalId, title, completed: false }]);
+      onChange(appendStep(tasks, goalId, title));
       form.reset();
     }
   }
@@ -26,13 +27,13 @@ export default function TaskList({ tasks, goalId, onChange }: Props) {
     <ul>{tasks.map(task => <li key={task.id}>
       {editing === task.id ? <form onSubmit={event => submit(event, task.id)}>
         <label>Edit step<input autoFocus name="title" required pattern=".*\S.*" defaultValue={task.title} /></label>
-        <button>Save</button><button type="button" onClick={() => setEditing(null)}>Cancel</button>
+        <button>Save</button><button data-sound="back" type="button" onClick={() => setEditing(null)}>Cancel</button>
       </form> : <>
         <label className="check"><input type="checkbox" checked={task.completed} onChange={() =>
           onChange(tasks.map(item => item.id === task.id ? { ...item, completed: !item.completed } : item))} />
           {task.title}</label>
         <button aria-label={'Edit ' + task.title} onClick={() => setEditing(task.id)}>Edit</button>
-        <button aria-label={'Delete ' + task.title} onClick={() => onChange(tasks.filter(item => item.id !== task.id))}>Delete</button>
+        <button aria-label={'Delete ' + task.title} onClick={() => { if (window.confirm(`Remove “${task.title}” from this goal?`)) onChange(tasks.filter(item => item.id !== task.id)); }}>Delete</button>
       </>}
     </li>)}</ul>
     <form onSubmit={event => submit(event)}>

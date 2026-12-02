@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Verify hobby archive",
+  "version": "1",
+  "description": "Check progress and migration after editing archive logic.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "nocturne/src/data/archive.ts",
+      "nocturne/src/data/room.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run npm test from nocturne and report any failing progress or migration checks."
+  }
+}

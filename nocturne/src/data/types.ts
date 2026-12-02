@@ -9,7 +9,6 @@ export interface HobbyTask {
   goalId: string;
 }
 
-export interface Reaction { kind: "idle" | "open" | "tilt" | "complete" | "celebrate"; serial: number }
 export interface Goal { id: string; name: string; description: string }
 export interface Session { endedAt: string; duration: number }
 export interface Timer { elapsed: number; startedAt: number | null }
@@ -25,6 +24,9 @@ export interface HobbyFolder {
   goals: Goal[];
   notes: string;
   memory: string;
+  missed?: string;
+  farewell?: string;
+  keepsakes?: { id: string; caption: string; image: string }[];
   suggestion: string;
   sessions: Session[];
   timer: Timer;

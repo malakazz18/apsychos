@@ -3,7 +3,6 @@
 .attic-heading h1 { font-weight: 400; letter-spacing: .22em; }
 .attic-heading p { margin: .25rem 0 1rem; color: #cebcab; font-style: italic; }
 
-/* The attic scene: ~70% interactive hobby wall (left) + ~30% reserved seated-character area (right). */
 .attic-wall {
   position: relative;
   isolation: isolate;
@@ -73,8 +72,7 @@
 }
 .memory-group:nth-child(even) .miniature { filter: sepia(.5); transform: scaleX(-1); }
 
-/* Right ~30% — reserved for a future React Three Fiber GLB character seated on the Blender chair, lit by the hanging lamp. No CSS character or chair is drawn here. */
-.character-corner {
+.lamp-corner {
   position: relative; display: flex; flex-direction: column;
   padding: 0 .5rem 1rem;
   background: radial-gradient(ellipse 65% 16rem at 50% 7rem, #d6a76c36, transparent),
@@ -87,21 +85,16 @@
   background: linear-gradient(105deg, #312f30, #686059, #29272a);
   border-bottom: 3px solid #dec19a; box-shadow: 0 .65rem 1.5rem #dbac6644;
 }
-/* The future R3F <Canvas> (GLB character + chair) mounts here and fills this box. Kept empty until then. */
-.character-stage {
-  position: relative; flex: 1 1 auto; width: 100%;
-  min-height: clamp(10rem, 26vw, 18rem);
-}
+
 
 .attic-actions { align-items: center; justify-content: space-between; margin-top: 1rem; }
 .attic-actions button:last-child { background: transparent; color: #d7c6b7; text-decoration: underline; }
 .attic .panel { max-width: 40rem; margin-inline: auto; }
 
-/* Responsive: keep the 70/30 split on tablet and desktop; on phones stack the reserved character area below the hobby wall so both stay usable. */
 @media (max-width: 40rem) {
   .attic-wall { grid-template-columns: 1fr; }
-  .character-corner { min-height: 16rem; }
-  .character-stage { min-height: 12rem; }
+  .lamp-corner { min-height: 16rem; }
+  
 }
 @media (max-width: 36rem) {
   .memory-wall { margin-inline: 4%; gap: 1.4rem .65rem; }
@@ -136,12 +129,13 @@
   .theatre[data-page="home"] .hanging-lamp::after { animation:wick 5.7s linear infinite; }
 }
 @keyframes wick { 0%,32%,38%,66%,100% {opacity:1} 35%,72% {opacity:.79} 88% {opacity:.93} }
-.watcher { position:sticky; top:0; height:100svh; min-width:0; isolation:isolate; background:radial-gradient(ellipse at 48% 20%,#b3967822,transparent 65%); }
-.watcher .hanging-lamp { height:14%; }
-.wall-opening { position:absolute; top:22%; right:2%; width:18%; height:20%; background:#f1d6a6; clip-path:polygon(20% 4%,71% 0,80% 24%,66% 39%,92% 68%,24% 100%,35% 60%,7% 43%); opacity:var(--day); }
+.room-light { position:sticky; top:0; height:100svh; min-width:0; isolation:isolate; background:radial-gradient(ellipse at 48% 20%,#b3967822,transparent 65%); }
+.room-light { --cord-height:clamp(.8rem, 5vh, 2.8rem); padding-top:calc(var(--cord-height) + 1.75rem); }
+.room-light .hanging-lamp { height:var(--cord-height); }
+.wall-opening { position: absolute; z-index: 1; position:absolute; top:22%; right:2%; width:18%; height:20%; background:#f1d6a6; clip-path:polygon(20% 4%,71% 0,80% 24%,66% 39%,92% 68%,24% 100%,35% 60%,7% 43%); opacity:var(--day); }
 .stage-content img,.stage-content video { max-width:100%; max-height:22rem; }
 .stage-content figure { margin:1rem 0; }
-@media(max-width:600px){.theatre{grid-template-columns:minmax(0,68fr) minmax(0,32fr)}.stage-content{padding:.8rem}.watcher{height:65svh;top:12svh}.stage-content h1{font-size:clamp(1.6rem,7vw,2.7rem)}}
+@media(max-width:600px){.theatre{grid-template-columns:minmax(0,68fr) minmax(0,32fr)}.stage-content{padding:.8rem}.room-light{height:65svh;top:12svh}.stage-content h1{font-size:clamp(1.6rem,7vw,2.7rem)}}
 
 
 .stage-content h1 { width:fit-content; font-size:2rem; }
@@ -149,7 +143,7 @@
 .theatre[data-page="home"] h1 { width:100%; font-size:clamp(2.3rem,8vw,8rem); letter-spacing:.045em; }
 .title-menu { width:min(100%,27rem); gap:1rem; }
 .title-menu button:is(:hover,:focus-visible)::after { content:""; position:absolute; left:.4rem; top:42%; border:5px solid transparent; border-left-color:currentColor; }
-.watcher .hanging-lamp { position:absolute; top:0; left:50%; z-index:1; pointer-events:none; }
+.room-light .hanging-lamp { position:absolute; top:0; left:50%; z-index:1; pointer-events:none; }
 .theatre:not([data-page="home"]) .stage-content { align-self:start; }
 .theatre button:disabled { opacity:.55; cursor:default; }
 .collection, .folio-sheet, .ledger { border-top:1px solid #827061; padding-block:1rem; }
@@ -175,7 +169,7 @@
 }
 @media(max-width:720px) {
   .theatre:not([data-page="home"]) { grid-template-columns:minmax(0,1fr); }
-  .theatre:not([data-page="home"]) .watcher { position:relative; top:0; height:24rem; }
+  .theatre:not([data-page="home"]) .room-light { position:relative; top:0; height:24rem; }
   .workspace { grid-template-columns:minmax(0,1fr); }
   .folio-nav { border-right:0; display:flex; align-items:start; }
   .folio-nav h2 { width:100%; }
@@ -184,3 +178,34 @@
   .title-menu { padding:0; }
   .title-menu button { padding-inline:.55rem; }
 }
+.theatre .sound-toggle { margin-top:1.6rem; font-size:.93rem; }
+.room-light { box-shadow:inset 0 0 5rem #0c0a0f66; }
+.room-light::before { content:""; position:absolute; left:3%; top:49%; width:23%; height:2px; background:#0d0c10; box-shadow:0 3.2rem #0d0c10; opacity:.62; }
+.room-light::after { content:""; position:absolute; inset:0; pointer-events:none; z-index: -1; opacity:.12; background:repeating-radial-gradient(ellipse at 31% 17%,transparent 0 1px,#84786f 1.5px,transparent 2px); background-size:5px 7px; }
+.dust { position:absolute; pointer-events:none; z-index: 1; inset:9% 25% 30%; opacity:.32; background-image:radial-gradient(1px 1px at 24% 15%,#dfc7a6 65%,transparent),radial-gradient(1px 1px at 83% 73%,#d0bd9b 60%,transparent);background-size:89px 113px,121px 91px; }
+.wall-opening { position: absolute; z-index: 1;opacity:calc(.075 + var(--day));background:repeating-linear-gradient(107deg,#c0b09e 0 1px,#938f8a 2px 13px);}
+@media(prefers-reduced-motion:no-preference){.dust{animation:attic-dust 12s ease-in-out infinite alternate}.wall-opening{animation:window-rain 1.8s linear infinite}}
+@keyframes attic-dust { to {transform:translate(4px,14px)} }
+@keyframes window-rain {to{background-position:13.6px 0}}
+.stage-content .polaroid {position:relative;display:grid;gap:.6rem;margin:1.4rem .4rem;padding:.7rem .7rem 1.2rem;background:#d7cbb8;color:#30292a;box-shadow:2px 4px 6px #100e12;}
+.polaroid::before {content:"";position:absolute;top:-.45rem;left:38%;width:24%;height:.95rem;background:#ad987bd9;transform:rotate(-4deg);}
+@media(max-width:720px){.folio-nav{flex-wrap:wrap}.workspace{margin-top:1rem}.theatre[data-page="hobby"]{grid-template-columns:minmax(0,1fr)}}
+
+.character-video { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.character-video video { width: 100%; height: 100%; object-fit: contain; }
+.el-standing { width: 90%; height: 84%; object-fit: contain; transform-origin: center bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  .el-standing[data-motion="true"] { animation: el-breathing 4s ease-in-out infinite alternate; }
+}
+@keyframes el-breathing { to { transform: scale(1.003, 1.006); } }
+.video-motion-toggle {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  z-index: 3;
+}
+.video-motion-toggle:hover { opacity: 1; }
+.video-fallback { padding: 1rem; color: #d9d2c5; text-align: center; }
+

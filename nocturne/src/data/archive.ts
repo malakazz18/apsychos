@@ -1,4 +1,4 @@
-import { reasons, type StopReason, type HobbyTask, type HobbyFolder } from "./types";
+import { reasons, type StopReason, type HobbyTask, type HobbyFolder } from "./types.ts";
 
 export const storageKey = "apsychos.archive.v1";
 
@@ -45,7 +45,12 @@ function duration(value: unknown): number {
 export function readArchive(): HobbyFolder[] {
   try {
     const data: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    if (!Array.isArray(data)) return [];
+    return migrate(data);
+  } catch { return []; }
+}
+
+export function migrate(data: unknown): HobbyFolder[] {
+    if (!Array.isArray(data)) throw new Error("Expected a hobby collection.");
     const folders: HobbyFolder[] = [];
     for (const item of data as unknown[]) {
       if (!record(item) || !nonblank(item.id) || !nonblank(item.name)) continue;
@@ -64,7 +69,10 @@ export function readArchive(): HobbyFolder[] {
       folders.push({
         id: item.id, name: item.name,
         stopped: nonblank(item.stopped) ? item.stopped : "",
-        reason,
+        reason, missed: String(item.missed ?? ""), farewell: String(item.farewell ?? ""),
+        keepsakes: (Array.isArray(item.keepsakes) ? item.keepsakes : []).filter(record)
+          .filter(k => nonblank(k.id) && typeof k.caption === "string" && typeof k.image === "string" && (!k.image || /^data:image\/(png|jpeg|webp);base64,/i.test(k.image)))
+          .map(k => ({id: String(k.id), caption: String(k.caption), image: String(k.image)})),
         description: nonblank(item.description) ? item.description : "",
         createdAt: nonblank(item.createdAt) ? item.createdAt : "",
         retired: item.retired === true,
@@ -77,7 +85,4 @@ export function readArchive(): HobbyFolder[] {
       });
     }
     return unique(folders);
-  } catch {
-    return [];
-  }
 }
