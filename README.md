@@ -24,11 +24,11 @@ Open the local address Vite prints, usually `http://localhost:5173`. Choose **Cr
 4. Open **Notes** for your notebook. In **Memories**, save a caption or photograph in the **Memory shrine**, revisit your **Comeback story**, or add photos and videos to the **Field journal**.
 5. When you return, **Continue where you left off** reopens your last active hobby. If you want to put a hobby away, open **Settings → Light a farewell candle**, optionally leave a note, and choose **Retire with honors**. To bring it back, open **Retired hobbies**, select the folder, and choose **Settings → Revive hobby**.
 
-## El, sound, and motion
+## A, sound, and motion
 
-El sits on the opening screen and stands facing you after you enter the app. Click El, or focus **Talk to the creature** with the keyboard and press Enter. Chat opens as a side panel on desktop and a bottom sheet on small screens. Escape or **Close** returns focus to El.
+A sits on the opening screen and stands facing you after you enter the app. Click A, or focus **Talk to the creature** with the keyboard and press Enter. Chat opens as a side panel on desktop and a bottom sheet on small screens. Escape or **Close** returns focus to A.
 
-Try **I have 5 minutes** inside a hobby. When El offers a step, **Add this step** saves it to the hobby’s first goal. **Save this memory** adds an offered memory to the shrine. You can also chat on the main menu. Saving either kind of suggestion requires an open hobby, and saving a step requires a goal.
+Try **I have 5 minutes** inside a hobby. When A offers a step, **Add this step** saves it to the hobby’s first goal. **Save this memory** adds an offered memory to the shrine. You can also chat on the main menu. Saving either kind of suggestion requires an open hobby, and saving a step requires a goal.
 
 **Motion** controls character movement. **Music** controls the soundtrack and interface sounds together and starts muted on a fresh visit. Both controls remember your preference in the current browser.
 
@@ -120,8 +120,7 @@ For a quick end-to-end check:
 | `nocturne/.kiro/` | Project specifications, steering notes, and hooks |
 
 The frontend uses React, TypeScript, and Vite. Tests use Node’s built-in test runner; the skeleton motion test also uses Three.js. Design and acceptance requirements are recorded in the [hobby archive specification](nocturne/.kiro/specs/hobby-archive/requirements.md).
-##Test it now live demo !
-https://malakazz18.github.io/apsychos/.
+
 
 ## License and assets
 
