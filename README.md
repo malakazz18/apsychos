@@ -80,6 +80,10 @@ The endpoint limits provider calls to 20 per IP per rolling hour and a configura
 
 Import the repository into Vercel, apply these settings, and add the four server variables to the environments that need live chat. Deploy the project so Vercel builds the frontend and includes `api/chat.ts` as a function. Redeploy after changing the hosted environment variables. A static host serving only `dist/` supports the archive and scripted chat.
 
+## Deploy to GitHub Pages
+
+The `Deploy to GitHub Pages` workflow builds the `nocturne/` app and publishes it at [malakazz18.github.io/apsychos](https://malakazz18.github.io/apsychos/). It runs on pushes to `main` and can also be started manually from the Actions tab. The archive and scripted chat work on Pages; live Gemini chat needs the Vercel API function and is not included in this static deployment.
+
 ## Development and verification
 
 Run these commands from `nocturne/`.

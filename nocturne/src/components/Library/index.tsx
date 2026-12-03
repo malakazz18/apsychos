@@ -137,10 +137,10 @@ export default function Library() {
       <div className="dust" aria-hidden="true" />
       <div className="character-video">
         {entered ? (
-          <img className="el-standing" src="/el-standing.png" alt="El stands facing you." data-motion={videoMotion} />
+          <img className="el-standing" src={`${import.meta.env.BASE_URL}el-standing.png`} alt="El stands facing you." data-motion={videoMotion} />
         ) : <>
           {(showFallback || videoError) && <span className="video-fallback" role="status">{videoError ? "A's scene could not load. Reload to try again." : "Opening the attic…"}</span>}
-          <video ref={videoRef} src="/character-seated.webm" autoPlay={videoMotion} loop muted playsInline preload="auto"
+          <video ref={videoRef} src={`${import.meta.env.BASE_URL}character-seated.webm`} autoPlay={videoMotion} loop muted playsInline preload="auto"
             style={{ opacity: videoLoaded ? 1 : 0, transition: "opacity 0.6s ease-in-out" }}
             onLoadedData={() => setVideoLoaded(true)}
             onError={() => { setVideoError(true); }} />

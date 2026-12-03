@@ -1,6 +1,6 @@
 export type SoundType = "hover" | "click" | "open-panel" | "back" | "confirm" | "error";
 
-const MUSIC_FILE = "/audio/music.mp3";
+const MUSIC_FILE = `${import.meta.env.BASE_URL}audio/music.mp3`;
 
 const cues: Record<SoundType, [number, number, number, number]> = {
   // Start Hz, end Hz, duration in seconds, peak gain.
