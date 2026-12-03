@@ -120,6 +120,8 @@ For a quick end-to-end check:
 | `nocturne/.kiro/` | Project specifications, steering notes, and hooks |
 
 The frontend uses React, TypeScript, and Vite. Tests use Node’s built-in test runner; the skeleton motion test also uses Three.js. Design and acceptance requirements are recorded in the [hobby archive specification](nocturne/.kiro/specs/hobby-archive/requirements.md).
+##Test it now live demo !
+https://malakazz18.github.io/apsychos/.
 
 ## License and assets
 
